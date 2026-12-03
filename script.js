@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const copyFeedback = document.getElementById("copyFeedback");
 
   if (copyEmailButton) {
-    const emailAddress = "emmanuelngbededon30@gmail.com";
+    const emailAddress = "emmanuelngbede74@gmail.com";
 
     copyEmailButton.addEventListener("click", async () => {
       try {
