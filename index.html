@@ -3,121 +3,180 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Emmanuel Ngbede, an aspiring AI-Native Software Engineer focused on Go, Python, backend systems and AI-powered applications.">
-  <meta name="theme-color" content="#0b1220">
-  <title>Emmanuel Ngbede | Software Engineer</title>
+  <meta name="description" content="Emmanuel Ngbede is an aspiring Full-Stack Developer and AI-Native Software Engineer focused on Go, Python, backend systems and practical AI-powered applications.">
+  <meta name="theme-color" content="#08111f">
+  <meta property="og:title" content="Emmanuel Ngbede | Software Engineering Portfolio">
+  <meta property="og:description" content="Backend engineering, practical software projects and AI-native application development.">
+  <meta property="og:type" content="website">
+  <title>Emmanuel Ngbede | Software Engineering Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Emmanuel Ngbede home"><span class="brand-mark">EN</span><span>Emmanuel Ngbede</span></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a class="nav-contact" href="#contact">Contact</a>
+    <a class="brand" href="#home" aria-label="Emmanuel Ngbede, home"><span class="brand-mark">EN</span><span class="brand-name">EMMANUEL <b>NGBEDE</b></span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" id="primary-navigation" aria-label="Main navigation">
+      <a class="active" href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#experience">EXPERIENCE</a>
+      <a class="nav-contact" href="#contact">CONTACT <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero section" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse"></span> SOFTWARE ENGINEERING PORTFOLIO</p>
-        <h1>Building useful software.<br><span class="gradient-text">Exploring intelligent systems.</span></h1>
-        <p class="hero-lead">I'm Emmanuel Ngbede, an aspiring AI-Native Software Engineer focused on backend development with Go and Python, reliable APIs, data systems and AI-powered applications.</p>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="availability-dot"></span> SOFTWARE ENGINEERING PORTFOLIO <span class="eyebrow-divider">/</span> NIGERIA</p>
+        <p class="hero-kicker">HELLO, I'M EMMANUEL NGBEDE</p>
+        <h1>Engineering practical software for <span class="gradient-text">real-world problems.</span></h1>
+        <p class="hero-lead">Aspiring Full-Stack Developer and AI-Native Software Engineer focused on Go and Python backend development, API engineering, data-driven applications and intelligent software systems.</p>
+        <p class="hero-support">I turn requirements into structured software, learn through implementation, and strengthen my work through testing, iteration and thoughtful engineering.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore my projects <span>↗</span></a>
-          <a class="button button-secondary" href="#contact">Get in touch</a>
+          <a class="button button-primary" href="#projects">EXPLORE MY WORK <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#contact">LET'S CONNECT</a>
         </div>
-        <div class="quick-facts">
-          <div><strong>Go & Python</strong><span>Backend focus</span></div>
-          <div><strong>FinTech + AI</strong><span>Project interests</span></div>
-          <div><strong>Nigeria</strong><span>Based in</span></div>
+        <div class="hero-proof" aria-label="Professional focus">
+          <div><strong>GO + PYTHON</strong><span>BACKEND DEVELOPMENT</span></div>
+          <div><strong>SOFTWARE PROJECTS</strong><span>BUILD · TEST · IMPROVE</span></div>
+          <div><strong>AI-NATIVE</strong><span>EMERGING SPECIALISATION</span></div>
         </div>
       </div>
-      <div class="hero-art" aria-label="Abstract technology illustration">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="core"><span>EN</span><small>ENGINEERING<br>IN PROGRESS</small></div>
-        <div class="orbit-tag tag-go">GO</div><div class="orbit-tag tag-py">PY</div><div class="orbit-tag tag-ai">AI</div>
-        <div class="art-caption">Learn · Build · Test · Improve</div>
+
+      <div class="hero-visual reveal" role="img" aria-label="Animated illustration of software engineering concepts: API services, databases, Go, Python and AI workflows">
+        <div class="visual-topline"><span>ENGINEERING WORKSPACE</span><span class="live-indicator">● SYSTEMS THINKING</span></div>
+        <div class="visual-grid"></div>
+        <svg class="engineering-graphic" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64e6d2"/><stop offset="1" stop-color="#7caeff"/></linearGradient>
+            <radialGradient id="coreGradient"><stop offset="0" stop-color="#254969"/><stop offset="1" stop-color="#101d30"/></radialGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse class="orbit-path orbit-a" cx="280" cy="215" rx="205" ry="112" transform="rotate(-25 280 215)"/>
+          <ellipse class="orbit-path orbit-b" cx="280" cy="215" rx="220" ry="145" transform="rotate(38 280 215)"/>
+          <path class="connector connector-one" d="M280 215 L105 105 L55 105"/><path class="connector connector-two" d="M280 215 L450 100 L505 100"/><path class="connector connector-three" d="M280 215 L455 335 L510 335"/><path class="connector connector-four" d="M280 215 L105 335 L48 335"/>
+          <circle class="connector-node node-one" cx="105" cy="105" r="5"/><circle class="connector-node node-two" cx="450" cy="100" r="5"/><circle class="connector-node node-three" cx="455" cy="335" r="5"/><circle class="connector-node node-four" cx="105" cy="335" r="5"/>
+          <circle class="central-halo" cx="280" cy="215" r="88"/><circle class="central-core" cx="280" cy="215" r="67" fill="url(#coreGradient)"/>
+          <text class="core-monogram" x="280" y="210" text-anchor="middle">EN</text><text class="core-caption" x="280" y="236" text-anchor="middle">BUILD • TEST • LEARN</text>
+          <g class="float-card card-api"><rect width="118" height="62" rx="10"/><text class="card-label" x="14" y="22">API DESIGN</text><text class="card-value" x="14" y="43">REST · JSON</text></g>
+          <g class="float-card card-db"><rect width="118" height="62" rx="10"/><text class="card-label" x="14" y="22">DATA LAYER</text><text class="card-value" x="14" y="43">SQL · STORAGE</text></g>
+          <g class="float-card card-ai"><rect width="118" height="62" rx="10"/><text class="card-label" x="14" y="22">AI SYSTEMS</text><text class="card-value" x="14" y="43">LLM · AGENTS</text></g>
+          <g class="float-card card-code"><rect width="118" height="62" rx="10"/><text class="card-label" x="14" y="22">BACKEND</text><text class="card-value" x="14" y="43">GO · PYTHON</text></g>
+          <circle class="data-pulse pulse-a" cx="185" cy="150" r="4"/><circle class="data-pulse pulse-b" cx="385" cy="270" r="4"/><circle class="data-pulse pulse-c" cx="355" cy="125" r="3"/>
+        </svg>
+        <div class="visual-footer"><span><i></i> API-DRIVEN DEVELOPMENT</span><span>01 — 04 / CORE AREAS</span></div>
       </div>
     </section>
 
     <section class="section intro-section" id="about">
-      <div class="section-heading"><p class="eyebrow">01 / ABOUT</p><h2>Curious by nature.<br><span class="muted">Engineering by practice.</span></h2></div>
-      <div class="intro-content">
-        <p>I am developing my software engineering capabilities through structured training, independent study and hands-on projects. My current focus is backend engineering: understanding requirements, designing APIs, working with databases, testing software and improving reliability.</p>
-        <p>I am also exploring AI-native application development, including LLM integration, agent workflows and retrieval-augmented generation. I value careful engineering, honest technical claims and learning through implementation and verification.</p>
-        <div class="inline-links"><a href="https://github.com/engbede" target="_blank" rel="noreferrer">GitHub profile ↗</a><a href="https://www.linkedin.com/in/ngbede-emmanuel-749a8a36a/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
+      <div class="section-heading reveal"><p class="eyebrow">01 / PROFESSIONAL PROFILE</p><h2>Curious mindset.<br><span class="muted">Engineering discipline.</span></h2></div>
+      <div class="intro-content reveal">
+        <div class="profile-row">
+          <div class="profile-avatar" aria-label="Initials EN profile placeholder">EN</div>
+          <div><p class="profile-name">EMMANUEL NGBEDE</p><p class="profile-role">ASPIRING FULL-STACK DEVELOPER<br>AI-NATIVE SOFTWARE ENGINEER</p></div>
+        </div>
+        <p>I am building my career in software engineering through structured training, independent study and hands-on product development. My current technical focus is backend engineering with Go and Python, including API development, database-backed applications, transaction workflows and software testing.</p>
+        <p>I enjoy understanding how systems work as a whole: from user requirements and application architecture to data integrity, security considerations and reliable behaviour. I am also exploring AI-native applications and agent-based workflows.</p>
+        <p class="profile-principle">My approach: stay curious, communicate clearly, write maintainable code, verify behaviour and keep improving.</p>
+        <div class="inline-links"><a href="https://github.com/engbede" target="_blank" rel="noopener noreferrer">GITHUB PROFILE ↗</a><a href="https://www.linkedin.com/in/ngbede-emmanuel-749a8a36a/" target="_blank" rel="noopener noreferrer">LINKEDIN PROFILE ↗</a></div>
       </div>
     </section>
 
     <section class="section skills-section" id="skills">
-      <div class="section-heading"><p class="eyebrow">02 / TECHNICAL TOOLKIT</p><h2>Tools I'm learning<br><span class="muted">and applying in projects.</span></h2></div>
-      <div class="skill-grid">
-        <article class="skill-card"><span class="skill-icon">⌘</span><h3>Languages</h3><p>Go · Python · JavaScript fundamentals</p></article>
-        <article class="skill-card"><span class="skill-icon">▤</span><h3>Backend & APIs</h3><p>FastAPI fundamentals · REST APIs · backend application logic</p></article>
-        <article class="skill-card"><span class="skill-icon">◫</span><h3>Data</h3><p>PostgreSQL · SQLite · relational database concepts</p></article>
-        <article class="skill-card"><span class="skill-icon">⌁</span><h3>Engineering tools</h3><p>Git · GitHub · Linux · automated testing and debugging</p></article>
-        <article class="skill-card"><span class="skill-icon">✳</span><h3>AI development</h3><p>AI-assisted development · LLM application concepts · agent architecture learning</p></article>
-        <article class="skill-card"><span class="skill-icon">◇</span><h3>Engineering practices</h3><p>API design · layered architecture · validation · testing · security awareness</p></article>
+      <div class="section-heading reveal"><p class="eyebrow">02 / TECHNICAL TOOLKIT</p><h2>Tools, concepts<br><span class="muted">and areas of practice.</span></h2><p class="section-intro">A developing toolkit shaped by coursework, project implementation and continuous practice.</p></div>
+      <div class="skills-wrap reveal">
+        <div class="skill-grid">
+          <article class="skill-card"><span class="skill-icon">{ }</span><h3>PROGRAMMING</h3><p>Go · Python · JavaScript fundamentals</p></article>
+          <article class="skill-card"><span class="skill-icon">⌘</span><h3>BACKEND & APIS</h3><p>REST APIs · FastAPI fundamentals · backend application logic</p></article>
+          <article class="skill-card"><span class="skill-icon">▤</span><h3>DATABASES</h3><p>PostgreSQL · SQLite · relational data concepts</p></article>
+          <article class="skill-card"><span class="skill-icon">⌁</span><h3>DEVELOPER TOOLS</h3><p>Git · GitHub · Linux · command-line workflows</p></article>
+          <article class="skill-card"><span class="skill-icon">✳</span><h3>AI APPLICATIONS</h3><p>LLM application concepts · AI-assisted development · agent workflow exploration</p></article>
+          <article class="skill-card"><span class="skill-icon">◇</span><h3>ENGINEERING PRACTICE</h3><p>API design · validation · testing · debugging · security awareness</p></article>
+        </div>
+        <p class="note">These are current learning and application areas, not claims of expert-level proficiency. Specific technologies are identified on each project.</p>
       </div>
-      <p class="note">Skill levels are developing and project-based. Tools shown as learning areas are not represented as production expertise.</p>
     </section>
 
     <section class="section projects-section" id="projects">
-      <div class="section-heading"><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects with a<br><span class="muted">real-world purpose.</span></h2></div>
+      <div class="section-heading reveal"><p class="eyebrow">03 / SELECTED PROJECTS</p><h2>Building software<br><span class="muted">with purpose.</span></h2><p class="section-intro">A selection of product work spanning fintech workflows, AI application planning and community software.</p></div>
       <div class="project-list">
-        <article class="project-card featured">
+        <article class="project-card featured reveal">
           <div class="project-number">01</div><div class="project-body">
-            <div class="project-topline"><span class="status"><i></i> Active development</span><span class="project-type">FINTECH · BACKEND</span></div>
+            <div class="project-topline"><span class="status status-progress"><i></i> ACTIVE DEVELOPMENT</span><span class="project-type">FINTECH / BACKEND SYSTEMS</span></div>
             <h3>TrustPay Moni</h3>
-            <p>A fintech platform in development for payment collection, transaction management and financial reconciliation.</p>
-            <ul><li>Backend services and API development</li><li>Transaction workflows and idempotency concepts</li><li>Reconciliation, discrepancy tracking and automated testing</li></ul>
+            <p class="project-summary">A payment collection, management and reconciliation platform being developed with an emphasis on dependable transaction workflows and financial record accuracy.</p>
+            <div class="contribution-label">ENGINEERING FOCUS</div>
+            <ul><li>Backend services and REST API development</li><li>Transaction lifecycle, idempotency and integrity considerations</li><li>Reconciliation workflows, discrepancy tracking and automated tests</li></ul>
             <div class="tags"><span>Go</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>REST APIs</span></div>
-            <p class="project-disclaimer">Project under development; not presented as a live or licensed financial service.</p>
-          </div><div class="project-symbol">₦</div>
+            <p class="project-disclaimer">In development. Not represented as a live financial service or a CBN-licensed operation.</p>
+          </div><div class="project-symbol symbol-fintech" aria-hidden="true">₦</div>
         </article>
-        <article class="project-card">
+        <article class="project-card reveal">
           <div class="project-number">02</div><div class="project-body">
-            <div class="project-topline"><span class="status"><i></i> Early-stage development</span><span class="project-type">ARTIFICIAL INTELLIGENCE</span></div>
+            <div class="project-topline"><span class="status status-planning"><i></i> EARLY-STAGE DEVELOPMENT</span><span class="project-type">AI / INTELLIGENT APPLICATIONS</span></div>
             <h3>AI Companion</h3>
-            <p>An intelligent assistant initiative exploring contextual conversations and culturally relevant assistance for Nigerian users.</p>
-            <ul><li>Conversational AI and specialized agent concepts</li><li>Knowledge retrieval and external API integration planning</li><li>Privacy, safety and responsible AI design considerations</li></ul>
-            <div class="tags"><span>Python</span><span>FastAPI</span><span>LLM APIs</span><span>Agent workflows</span><span>RAG concepts</span></div>
-            <p class="project-disclaimer">Listed capabilities are planned or under exploration; integrations will be marked complete only after implementation and testing.</p>
-          </div><div class="project-symbol">✳</div>
+            <p class="project-summary">An intelligent assistant initiative exploring contextual conversations and culturally relevant digital assistance for Nigerian users.</p>
+            <div class="contribution-label">DESIGN & ENGINEERING EXPLORATION</div>
+            <ul><li>Workflow and module discovery for conversational assistance</li><li>Architecture planning for knowledge retrieval and agent workflows</li><li>Privacy, safety and responsible AI requirements</li></ul>
+            <div class="tags"><span>Python</span><span>FastAPI</span><span>LLM concepts</span><span>Agent workflows</span><span>RAG concepts</span></div>
+            <p class="project-disclaimer">Pre-implementation planning and exploration; proposed integrations are not presented as completed features.</p>
+          </div><div class="project-symbol symbol-ai" aria-hidden="true">✳</div>
         </article>
-        <article class="project-card">
+        <article class="project-card reveal">
           <div class="project-number">03</div><div class="project-body">
-            <div class="project-topline"><span class="status"><i></i> Development project</span><span class="project-type">COMMUNITY SOFTWARE</span></div>
+            <div class="project-topline"><span class="status status-live"><i></i> LIVE DEPLOYMENT</span><span class="project-type">COMMUNITY WEB APPLICATION</span></div>
             <h3>Convention Management System</h3>
-            <p>A community and convention management application focused on user accounts, profiles and participation-related workflows.</p>
-            <ul><li>Go backend application development</li><li>SQLite persistence and session-based functionality</li><li>User profile and community interaction workflows</li></ul>
-            <div class="tags"><span>Go</span><span>SQLite</span><span>Git</span></div>
-          </div><div class="project-symbol">⌂</div>
+            <p class="project-summary">A Go-based community and convention management web application, deployed on Render and built to support user accounts and community participation.</p>
+            <div class="contribution-label">PROJECT WORK</div>
+            <ul><li>Go application development and server-side workflows</li><li>SQLite data persistence and session-based user functionality</li><li>Community-oriented features including profiles and member interactions</li></ul>
+            <div class="tags"><span>Go</span><span>SQLite</span><span>HTML / CSS</span><span>JavaScript</span><span>Render</span><span>Git</span></div>
+            <div class="project-links"><a class="text-link" href="https://convention-management-system.onrender.com" target="_blank" rel="noopener noreferrer">VIEW LIVE WEBSITE <span>↗</span></a><a class="text-link" href="https://github.com/engbede/convention-management-system" target="_blank" rel="noopener noreferrer">VIEW SOURCE CODE <span>↗</span></a></div>
+          </div><div class="project-symbol symbol-community" aria-hidden="true">⌂</div>
         </article>
       </div>
     </section>
 
-    <section class="section journey-section" id="journey">
-      <div class="section-heading"><p class="eyebrow">04 / EDUCATION & DEVELOPMENT</p><h2>The foundation<br><span class="muted">behind the work.</span></h2></div>
-      <div class="timeline">
-        <article><span class="timeline-dot"></span><div><span class="timeline-date">2026 – Present</span><h3>Learn2Earn Nigeria</h3><p>Software engineering training; developing programming, backend, database and project-based engineering skills.</p></div></article>
-        <article><span class="timeline-dot"></span><div><span class="timeline-date">2014</span><h3>National Certificate in Education (NCE)</h3><p>Mathematics / Computer Science · Unity College of Education, Adoka, Otukpo, Benue State.</p></div></article>
+    <section class="section experience-section" id="experience">
+      <div class="section-heading reveal"><p class="eyebrow">04 / CAREER JOURNEY</p><h2>Professional experience<br><span class="muted">and continuous learning.</span></h2></div>
+      <div class="experience-content reveal">
+        <p class="timeline-heading">WORK EXPERIENCE</p>
+        <div class="timeline">
+          <article><span class="timeline-dot"></span><div><span class="timeline-date">2016</span><h3>Data Analyst <span>· Legend IT Solution</span></h3><p class="timeline-meta">Lagos State, Nigeria</p><p>Supported data collection and analysis, prepared reports, validated records and helped maintain database accuracy.</p></div></article>
+          <article><span class="timeline-dot"></span><div><span class="timeline-date">2015</span><h3>Information System User <span>· Methodist Church Nigeria, Diocese of Apa</span></h3><p class="timeline-meta">Benue State, Nigeria</p><p>Supported administrative information-system activities, including data entry, records management, documentation and information retrieval.</p></div></article>
+        </div>
+        <p class="timeline-heading education-heading">EDUCATION & PROFESSIONAL DEVELOPMENT</p>
+        <div class="timeline">
+          <article><span class="timeline-dot"></span><div><span class="timeline-date">2026 – PRESENT</span><h3>Learn2Earn Nigeria</h3><p>Ongoing software engineering training, developing programming, backend, database and project-based engineering skills.</p></div></article>
+          <article><span class="timeline-dot"></span><div><span class="timeline-date">2014</span><h3>National Certificate in Education (NCE)</h3><p>Mathematics / Computer Science · Unity College of Education, Adoka, Otukpo, Benue State, Nigeria.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach-section">
+      <div class="approach-inner reveal"><p class="eyebrow">05 / HOW I APPROACH ENGINEERING</p><h2>Good software is built<br><span class="gradient-text">with intention.</span></h2>
+        <div class="approach-grid">
+          <div><span>01</span><h3>UNDERSTAND</h3><p>Clarify the problem, users, requirements and constraints before choosing a solution.</p></div>
+          <div><span>02</span><h3>DESIGN</h3><p>Think through system boundaries, data, interfaces, security and failure scenarios.</p></div>
+          <div><span>03</span><h3>IMPLEMENT</h3><p>Build in manageable steps with readable code and clear engineering decisions.</p></div>
+          <div><span>04</span><h3>VERIFY</h3><p>Test expected behaviour, investigate failures and improve based on evidence.</p></div>
+        </div>
       </div>
     </section>
 
     <section class="contact-section section" id="contact">
-      <p class="eyebrow">05 / CONTACT</p>
-      <h2>Let's build something<br><span class="gradient-text">meaningful.</span></h2>
-      <p>I'm open to software engineering internships, junior opportunities, mentorship and collaborative projects.</p>
-      <a class="button button-primary" href="mailto:emmanuelngbededon30@gmail.com">Email me <span>↗</span></a>
-      <div class="contact-links"><a href="https://github.com/engbede" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/ngbede-emmanuel-749a8a36a/" target="_blank" rel="noreferrer">LinkedIn</a></div>
+      <p class="eyebrow">06 / CONTACT</p>
+      <h2>Open to learning,<br><span class="gradient-text">building and contributing.</span></h2>
+      <p>I welcome conversations about junior software engineering roles, internships, mentorship and collaborative projects where I can contribute, learn and grow with a strong engineering team.</p>
+      <div class="contact-actions"><a class="button button-primary" href="mailto:emmanuelngbededon30@gmail.com">CONTACT ME <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/engbede" target="_blank" rel="noopener noreferrer">VIEW GITHUB</a></div>
+      <div class="contact-links"><a href="mailto:emmanuelngbeded74@gmail.com">EMAIL</a><a href="https://www.linkedin.com/in/ngbede-emmanuel-749a8a36a/" target="_blank" rel="noopener noreferrer">LINKEDIN</a><a href="https://github.com/engbede" target="_blank" rel="noopener noreferrer">GITHUB</a></div>
     </section>
   </main>
-  <footer><span>© <span id="year"></span> Emmanuel Ngbede</span><span>Built with care · Always learning</span></footer>
+  <footer><span>© <span id="year"></span> EMMANUEL NGBEDE</span><span>BUILT WITH CARE · ALWAYS LEARNING</span><a href="#home">BACK TO TOP ↑</a></footer>
   <script src="script.js"></script>
 </body>
 </html>
