@@ -1,51 +1,70 @@
 
 /* =========================================================
    EMMANUEL NGBEDE — PORTFOLIO INTERACTIONS
-   Navigation, interactive cards, reveal animations and email
+
+   Features:
+   - Mobile navigation
+   - Active navigation links
+   - Expandable project and experience cards
+   - Scroll reveal animations
+   - Email copy functionality
+   - Automatic footer year
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const menuToggle = document.querySelector(".menu-toggle");
-  const navLinks = document.querySelector(".nav-links");
-  const navItems = document.querySelectorAll(".nav-links a");
+  // -------------------------------------------------------
+  // 1. ELEMENT REFERENCES
+  // -------------------------------------------------------
+
+  const menuToggle = document.getElementById("menuToggle");
+  const navMenu = document.getElementById("navMenu");
+
+  const navItems = navMenu
+    ? navMenu.querySelectorAll("a")
+    : [];
+
   const sections = document.querySelectorAll("main section[id]");
 
   // -------------------------------------------------------
-  // 1. MOBILE NAVIGATION
+  // 2. MOBILE NAVIGATION
   // -------------------------------------------------------
 
   function closeMenu() {
-    if (!menuToggle || !navLinks) return;
+    if (!menuToggle || !navMenu) return;
 
     menuToggle.classList.remove("active");
-    navLinks.classList.remove("active");
+    navMenu.classList.remove("open");
+
     menuToggle.setAttribute("aria-expanded", "false");
   }
 
-  if (menuToggle && navLinks) {
+  if (menuToggle && navMenu) {
     menuToggle.setAttribute("aria-expanded", "false");
 
     menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("active");
+      const isOpen = navMenu.classList.toggle("open");
 
       menuToggle.classList.toggle("active", isOpen);
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
+    // Close the menu after selecting a navigation link.
     navItems.forEach((link) => {
       link.addEventListener("click", closeMenu);
     });
 
+    // Close the menu with Escape.
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         closeMenu();
       }
     });
 
+    // Close the menu when clicking outside it.
     document.addEventListener("click", (event) => {
       if (
         !menuToggle.contains(event.target) &&
-        !navLinks.contains(event.target)
+        !navMenu.contains(event.target)
       ) {
         closeMenu();
       }
@@ -53,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // -------------------------------------------------------
-  // 2. ACTIVE NAVIGATION LINK
+  // 3. ACTIVE NAVIGATION LINK
   // -------------------------------------------------------
 
   if ("IntersectionObserver" in window && sections.length > 0) {
@@ -62,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
 
-          const currentId = entry.target.getAttribute("id");
+          const currentId = entry.target.id;
 
           navItems.forEach((link) => {
             const isActive =
@@ -90,42 +109,27 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // -------------------------------------------------------
-  // 3. INTERACTIVE CARDS
+  // 4. PROJECT AND EXPERIENCE CARD EXPANSION
   // -------------------------------------------------------
 
-  const interactiveCards = document.querySelectorAll(
-    ".project-card, .timeline-card, .skill-card"
-  );
+  const expandButtons = document.querySelectorAll(".card-expand");
 
-  interactiveCards.forEach((card) => {
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-expanded", "false");
+  expandButtons.forEach((button) => {
+    const card = button.closest(".project-card, .timeline-card");
 
-    function toggleCard() {
+    if (!card) return;
+
+    button.setAttribute("aria-expanded", "false");
+
+    button.addEventListener("click", () => {
       const isOpen = card.classList.toggle("is-open");
-      card.setAttribute("aria-expanded", String(isOpen));
-    }
 
-    card.addEventListener("click", (event) => {
-      // Allow normal navigation when a link inside the card is clicked.
-      if (event.target.closest("a, button")) return;
-
-      toggleCard();
-    });
-
-    card.addEventListener("keydown", (event) => {
-      if (event.target !== card) return;
-
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        toggleCard();
-      }
+      button.setAttribute("aria-expanded", String(isOpen));
     });
   });
 
   // -------------------------------------------------------
-  // 4. SCROLL REVEAL ANIMATIONS
+  // 5. SCROLL REVEAL ANIMATIONS
   // -------------------------------------------------------
 
   const revealElements = document.querySelectorAll(
@@ -136,7 +140,10 @@ document.addEventListener("DOMContentLoaded", () => {
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+  if (
+    "IntersectionObserver" in window &&
+    !prefersReducedMotion
+  ) {
     revealElements.forEach((element) => {
       element.classList.add("reveal");
     });
@@ -144,10 +151,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
         });
       },
       {
@@ -165,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // -------------------------------------------------------
-  // 5. COPY EMAIL ADDRESS
+  // 6. COPY EMAIL ADDRESS
   // -------------------------------------------------------
 
   const copyEmailButton = document.getElementById("copyEmail");
@@ -192,7 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
           temporaryInput.remove();
 
           if (!copied) {
-            throw new Error("Copy command was unsuccessful.");
+            throw new Error("Copy operation failed.");
           }
         }
 
@@ -219,7 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // -------------------------------------------------------
-  // 6. AUTOMATIC FOOTER YEAR
+  // 7. AUTOMATIC FOOTER YEAR
   // -------------------------------------------------------
 
   const yearElement = document.getElementById("currentYear");
