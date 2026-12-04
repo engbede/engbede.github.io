@@ -1911,28 +1911,29 @@ img {
 }
 
 
+
 /* =========================================================
-   HERO — PROFILE PHOTO WITH ENGINEERING ORBIT
-   Final hero design: profile photo + GO / PY / AI
+   HERO — ANIMATED ENGINEERING ORBIT
+   Rectangular profile + rotating rings + travelling labels
    ========================================================= */
 
 .hero-art {
   position: relative;
+  isolation: isolate;
   width: 100%;
   max-width: 510px;
   height: 470px;
   margin-inline: auto;
   display: grid;
   place-items: center;
-  isolation: isolate;
   overflow: hidden;
   border: 1px solid rgba(105, 224, 214, 0.15);
   border-radius: 24px;
   background:
     radial-gradient(
       circle at center,
-      rgba(25, 197, 197, 0.11),
-      transparent 48%
+      rgba(25, 197, 197, 0.14),
+      transparent 50%
     ),
     linear-gradient(
       145deg,
@@ -1941,13 +1942,13 @@ img {
     );
 }
 
-/* ORBIT RINGS */
+/* ORBITAL RINGS */
 
 .hero-art .orbit {
   position: absolute;
   top: 50%;
   left: 50%;
-  aspect-ratio: 1;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   pointer-events: none;
   transform: translate(-50%, -50%);
@@ -1956,52 +1957,67 @@ img {
 .hero-art .orbit-one {
   width: 68%;
   border: 1px dashed rgba(105, 224, 214, 0.55);
+  box-shadow: 0 0 15px rgba(25, 197, 197, 0.08);
   animation: hero-orbit-rotate 24s linear infinite;
 }
 
 .hero-art .orbit-two {
   width: 91%;
   height: auto;
-  aspect-ratio: 1 / 1;
-  border: 1px solid rgba(139, 155, 180, 0.22);
+  border: 1px solid rgba(139, 155, 180, 0.24);
+  box-shadow: 0 0 20px rgba(25, 197, 197, 0.05);
   animation: hero-orbit-rotate 38s linear infinite reverse;
 }
 
-/* CENTRAL PROFILE */
+/* RECTANGULAR CENTRAL PROFILE */
 
 .hero-art .core {
   position: relative;
   z-index: 3;
+  width: 210px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  width: 210px;
-  padding: 15px;
-  border: 1px solid rgba(105, 224, 214, 0.3);
-  border-radius: 22px;
-  background: rgba(7, 20, 38, 0.91);
+  border: 1px solid rgba(105, 224, 214, 0.4);
+  border-radius: 17px;
+  background: rgba(7, 20, 38, 0.96);
   box-shadow:
-    0 0 35px rgba(25, 197, 197, 0.13),
-    0 15px 40px rgba(0, 0, 0, 0.28);
+    0 0 35px rgba(25, 197, 197, 0.15),
+    0 15px 40px rgba(0, 0, 0, 0.3);
   animation: hero-core-float 5s ease-in-out infinite;
+}
+
+/* Active signal on the profile frame */
+
+.hero-art .core::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+  animation: hero-active-pulse 1.8s ease-in-out infinite;
 }
 
 .hero-profile-image {
   display: block;
   width: 142px;
-  height: 142px;
+  height: 160px;
   object-fit: cover;
   object-position: center 25%;
-  border: 3px solid rgba(105, 224, 214, 0.75);
-  border-radius: 50%;
-  box-shadow: 0 0 25px rgba(25, 197, 197, 0.2);
+  border: 2px solid rgba(105, 224, 214, 0.75);
+  border-radius: 12px;
+  box-shadow: 0 0 24px rgba(25, 197, 197, 0.17);
 }
 
 .hero-art .core > span {
   color: var(--primary-light);
-  font: 700 1.15rem var(--font-heading);
+  font: 700 1.1rem var(--font-heading);
   letter-spacing: 2px;
 }
 
@@ -2014,58 +2030,65 @@ img {
   text-align: center;
 }
 
-/* TECHNOLOGY LABELS */
+/* TECHNOLOGY LABELS — TRAVEL AROUND THE ORBIT */
 
 .hero-art .orbit-tag {
   position: absolute;
-  z-index: 4;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
   display: grid;
   place-items: center;
-  width: 53px;
-  height: 53px;
-  border: 1px solid rgba(105, 224, 214, 0.55);
+  width: 49px;
+  height: 49px;
+  border: 1px solid rgba(105, 224, 214, 0.7);
   border-radius: 50%;
   color: var(--primary-light);
-  background: rgba(16, 35, 60, 0.96);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-  font: 700 0.85rem var(--font-heading);
+  background: rgba(10, 29, 48, 0.97);
+  box-shadow:
+    0 0 13px rgba(25, 197, 197, 0.18),
+    0 8px 22px rgba(0, 0, 0, 0.3);
+  font: 700 0.8rem var(--font-heading);
   letter-spacing: 0.5px;
-  animation: hero-tag-float 4s ease-in-out infinite;
+  offset-rotate: 0deg;
+  will-change: offset-distance;
 }
 
+/* Each technology follows a different orbital path */
+
 .hero-art .tag-go {
-  top: 12%;
-  left: 18%;
+  offset-path: circle(35% at 50% 50%);
+  animation: hero-tag-travel 12s linear infinite;
 }
 
 .hero-art .tag-py {
-  top: 17%;
-  right: 14%;
-  animation-delay: 1s;
+  offset-path: circle(45% at 50% 50%);
+  animation: hero-tag-travel 17s linear infinite;
+  animation-delay: -5s;
 }
 
 .hero-art .tag-ai {
-  right: 19%;
-  bottom: 12%;
-  animation-delay: 2s;
+  offset-path: circle(40% at 50% 50%);
+  animation: hero-tag-travel 14s linear infinite reverse;
+  animation-delay: -3s;
 }
 
 /* CAPTION */
 
 .hero-art .art-caption {
   position: absolute;
-  bottom: 20px;
-  left: 0;
+  z-index: 4;
   right: 0;
-  z-index: 3;
+  bottom: 18px;
+  left: 0;
   color: var(--secondary);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
   text-align: center;
 }
 
-/* HERO ANIMATIONS */
+/* ANIMATIONS */
 
 @keyframes hero-orbit-rotate {
   from {
@@ -2077,45 +2100,48 @@ img {
   }
 }
 
+@keyframes hero-tag-travel {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
 @keyframes hero-core-float {
   0%, 100% {
     transform: translateY(0);
   }
 
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-5px);
   }
 }
 
-@keyframes hero-tag-float {
+@keyframes hero-active-pulse {
   0%, 100% {
-    transform: translateY(0);
+    opacity: 0.55;
+    box-shadow: 0 0 5px var(--success);
   }
 
   50% {
-    transform: translateY(-8px);
+    opacity: 1;
+    box-shadow: 0 0 15px var(--success);
   }
 }
 
-/* HERO TABLET LAYOUT */
+/* TABLET */
 
 @media (max-width: 780px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .hero-content {
-    width: 100%;
-  }
-
   .hero-art {
     width: min(100%, 510px);
-    margin: 0 auto;
+    margin-inline: auto;
   }
 }
 
-/* HERO MOBILE LAYOUT */
+/* MOBILE */
 
 @media (max-width: 540px) {
   .hero-art {
@@ -2131,7 +2157,7 @@ img {
 
   .hero-profile-image {
     width: 116px;
-    height: 116px;
+    height: 138px;
   }
 
   .hero-art .core > span {
@@ -2151,40 +2177,37 @@ img {
   }
 
   .hero-art .orbit-tag {
-    width: 43px;
-    height: 43px;
-    font-size: 0.72rem;
+    width: 41px;
+    height: 41px;
+    font-size: 0.68rem;
   }
 
   .hero-art .tag-go {
-    top: 10%;
-    left: 10%;
+    offset-path: circle(34% at 50% 50%);
   }
 
   .hero-art .tag-py {
-    top: 13%;
-    right: 9%;
+    offset-path: circle(45% at 50% 50%);
   }
 
   .hero-art .tag-ai {
-    right: 12%;
-    bottom: 12%;
+    offset-path: circle(40% at 50% 50%);
   }
 
   .hero-art .art-caption {
-    bottom: 13px;
-    font-size: 0.55rem;
-    letter-spacing: 1px;
+    bottom: 12px;
+    font-size: 0.52rem;
+    letter-spacing: 0.9px;
   }
 }
 
-/* ACCESSIBILITY — HERO MOTION */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   .hero-art .orbit,
   .hero-art .core,
-  .hero-art .orbit-tag {
+  .hero-art .orbit-tag,
+  .hero-art .core::after {
     animation: none !important;
   }
 }
-
