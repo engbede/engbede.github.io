@@ -1961,6 +1961,8 @@ img {
 
 .hero-art .orbit-two {
   width: 91%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   border: 1px solid rgba(139, 155, 180, 0.22);
   animation: hero-orbit-rotate 38s linear infinite reverse;
 }
