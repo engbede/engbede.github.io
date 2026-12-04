@@ -1910,3 +1910,279 @@ img {
   }
 }
 
+
+/* =========================================================
+   HERO — PROFILE PHOTO WITH ENGINEERING ORBIT
+   Final hero design: profile photo + GO / PY / AI
+   ========================================================= */
+
+.hero-art {
+  position: relative;
+  width: 100%;
+  max-width: 510px;
+  height: 470px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(105, 224, 214, 0.15);
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(25, 197, 197, 0.11),
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(16, 35, 60, 0.55),
+      rgba(7, 20, 38, 0.2)
+    );
+}
+
+/* ORBIT RINGS */
+
+.hero-art .orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.hero-art .orbit-one {
+  width: 68%;
+  border: 1px dashed rgba(105, 224, 214, 0.55);
+  animation: hero-orbit-rotate 24s linear infinite;
+}
+
+.hero-art .orbit-two {
+  width: 91%;
+  border: 1px solid rgba(139, 155, 180, 0.22);
+  animation: hero-orbit-rotate 38s linear infinite reverse;
+}
+
+/* CENTRAL PROFILE */
+
+.hero-art .core {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 210px;
+  padding: 15px;
+  border: 1px solid rgba(105, 224, 214, 0.3);
+  border-radius: 22px;
+  background: rgba(7, 20, 38, 0.91);
+  box-shadow:
+    0 0 35px rgba(25, 197, 197, 0.13),
+    0 15px 40px rgba(0, 0, 0, 0.28);
+  animation: hero-core-float 5s ease-in-out infinite;
+}
+
+.hero-profile-image {
+  display: block;
+  width: 142px;
+  height: 142px;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 3px solid rgba(105, 224, 214, 0.75);
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(25, 197, 197, 0.2);
+}
+
+.hero-art .core > span {
+  color: var(--primary-light);
+  font: 700 1.15rem var(--font-heading);
+  letter-spacing: 2px;
+}
+
+.hero-art .core > small {
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 1.1px;
+  text-align: center;
+}
+
+/* TECHNOLOGY LABELS */
+
+.hero-art .orbit-tag {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 53px;
+  height: 53px;
+  border: 1px solid rgba(105, 224, 214, 0.55);
+  border-radius: 50%;
+  color: var(--primary-light);
+  background: rgba(16, 35, 60, 0.96);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  font: 700 0.85rem var(--font-heading);
+  letter-spacing: 0.5px;
+  animation: hero-tag-float 4s ease-in-out infinite;
+}
+
+.hero-art .tag-go {
+  top: 12%;
+  left: 18%;
+}
+
+.hero-art .tag-py {
+  top: 17%;
+  right: 14%;
+  animation-delay: 1s;
+}
+
+.hero-art .tag-ai {
+  right: 19%;
+  bottom: 12%;
+  animation-delay: 2s;
+}
+
+/* CAPTION */
+
+.hero-art .art-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  color: var(--secondary);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+/* HERO ANIMATIONS */
+
+@keyframes hero-orbit-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes hero-core-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes hero-tag-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* HERO TABLET LAYOUT */
+
+@media (max-width: 780px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-art {
+    width: min(100%, 510px);
+    margin: 0 auto;
+  }
+}
+
+/* HERO MOBILE LAYOUT */
+
+@media (max-width: 540px) {
+  .hero-art {
+    height: 365px;
+    border-radius: 18px;
+  }
+
+  .hero-art .core {
+    width: 175px;
+    padding: 11px;
+    gap: 6px;
+  }
+
+  .hero-profile-image {
+    width: 116px;
+    height: 116px;
+  }
+
+  .hero-art .core > span {
+    font-size: 1rem;
+  }
+
+  .hero-art .core > small {
+    font-size: 0.51rem;
+  }
+
+  .hero-art .orbit-one {
+    width: 72%;
+  }
+
+  .hero-art .orbit-two {
+    width: 94%;
+  }
+
+  .hero-art .orbit-tag {
+    width: 43px;
+    height: 43px;
+    font-size: 0.72rem;
+  }
+
+  .hero-art .tag-go {
+    top: 10%;
+    left: 10%;
+  }
+
+  .hero-art .tag-py {
+    top: 13%;
+    right: 9%;
+  }
+
+  .hero-art .tag-ai {
+    right: 12%;
+    bottom: 12%;
+  }
+
+  .hero-art .art-caption {
+    bottom: 13px;
+    font-size: 0.55rem;
+    letter-spacing: 1px;
+  }
+}
+
+/* ACCESSIBILITY — HERO MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .orbit,
+  .hero-art .core,
+  .hero-art .orbit-tag {
+    animation: none !important;
+  }
+}
+
