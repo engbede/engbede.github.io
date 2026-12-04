@@ -2032,6 +2032,7 @@ img {
 
 /* TECHNOLOGY LABELS — TRAVEL AROUND THE ORBIT */
 
+
 .hero-art .orbit-tag {
   position: absolute;
   top: 50%;
@@ -2050,6 +2051,8 @@ img {
     0 8px 22px rgba(0, 0, 0, 0.3);
   font: 700 0.8rem var(--font-heading);
   letter-spacing: 0.5px;
+  offset-anchor: center;
+  offset-position: center;
   offset-rotate: 0deg;
   will-change: offset-distance;
 }
